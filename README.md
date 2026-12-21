@@ -1,185 +1,241 @@
-# NirSoft
-# Network Information Gathering, Monitoring and Troubleshooting Using NirSoft Tools
+# NirSoft Tools – Network Information Gathering, Monitoring and Troubleshooting
 
 ## 1. Introduction
 
-This repository contains my Cybersecurity practical work using six NirSoft tools on Windows 11. The purpose of this practical was to understand how network monitoring, information gathering, and troubleshooting work in a real network environment.
+NirSoft is a collection of lightweight Windows-based utilities designed to help users gather network information, monitor network activities, and troubleshoot connectivity-related problems.
 
-I performed these activities on my own Wi-Fi network and explored connected devices, active ports, network traffic, DNS queries, network adapters, and connectivity.
+In this practical project, I used six different NirSoft tools on Windows 11 to understand how network monitoring and information gathering work in a real-world environment.
+
+The practical activities were performed on my personal Wi-Fi network. I explored connected network devices, active network connections, open ports, network traffic, DNS queries, network adapter information, and connectivity status.
+
+The main objective of this project was to gain practical knowledge of network monitoring and develop a better understanding of basic networking and cybersecurity concepts.
 
 ## 2. Tools Used
 
-1. Wireless Network Watcher
-2. CurrPorts
-3. NetworkTrafficView
-4. DNSQuerySniffer
-5. AdapterWatch
-6. PingInfoView
+The following NirSoft tools were used during this practical:
 
-## 3. Practical Implementation (Step by Step)
+1. **Wireless Network Watcher** – To discover devices connected to the local Wi-Fi network.
+2. **CurrPorts** – To monitor active TCP/UDP connections and open ports.
+3. **NetworkTrafficView** – To capture and analyze network traffic.
+4. **DNSQuerySniffer** – To monitor DNS queries and responses.
+5. **AdapterWatch** – To examine network adapter information and statistics.
+6. **PingInfoView** – To test network connectivity and monitor response times.
+
+## 3. Practical Implementation
 
 ### Practical 1: Wireless Network Watcher
 
-**Aim:** To identify devices connected to the local Wi-Fi network.
+**Aim:** To identify and monitor devices connected to a local Wi-Fi network.
 
-**Steps:**
+**Procedure:**
 1. Connected my laptop to my personal Wi-Fi network.
-2. Downloaded and opened Wireless Network Watcher.
-3. Selected the correct network adapter.
-4. Started scanning the network.
-5. Observed the list of connected devices.
-6. Checked the IP addresses, MAC addresses, and device names.
+2. Downloaded and launched Wireless Network Watcher.
+3. Selected the active wireless network adapter.
+4. Started scanning the local network.
+5. Observed the list of detected devices.
+6. Examined IP addresses, MAC addresses, and device names.
 7. Exported the scanning results into a CSV file.
 
-**Learning Outcome:** Understood how to discover devices connected to a local network.
+**Observation:**
+
+The tool displayed information about devices detected on the local network, including their IP addresses, MAC addresses, and available device names.
+
+**Result:**
+
+Successfully identified devices connected to the local Wi-Fi network and understood the basics of local network discovery.
 
 ### Practical 2: CurrPorts
 
-**Aim:** To identify open ports, active connections, and the applications using them.
+**Aim:** To identify active network connections, open ports, and applications communicating over the network.
 
-**Steps:**
+**Procedure:**
 1. Opened CurrPorts with Administrator privileges.
-2. Observed the active network connections.
-3. Checked the local and remote IP addresses.
+2. Examined the list of active network connections.
+3. Checked local and remote IP addresses.
 4. Identified local and remote port numbers.
 5. Observed TCP and UDP connections.
-6. Checked which processes were using particular ports.
-7. Identified listening ports and established connections.
+6. Identified the applications and processes associated with network ports.
+7. Examined listening ports and established connections.
 
-**Observations:**
-- HTTPS connections were observed on port 443.
+**Observation:**
+
+- Port 443 was observed for HTTPS communication.
 - PostgreSQL was listening on port 5432.
-- UDP port 5353 was used for multicast DNS (mDNS).
-- Different applications and Windows services were using network ports.
+- UDP port 5353 was associated with multicast DNS (mDNS).
+- Multiple Windows services and applications were using network ports.
 
-**Learning Outcome:** Understood how applications communicate through ports and how to identify active network connections.
+**Result:**
+
+Successfully examined active network connections and understood how applications use TCP and UDP ports for communication.
 
 ### Practical 3: NetworkTrafficView
 
-**Aim:** To capture and monitor network traffic.
+**Aim:** To capture and analyze network traffic generated by different applications.
 
-**Steps:**
-1. Opened NetworkTrafficView with Administrator privileges.
+**Procedure:**
+1. Launched NetworkTrafficView with Administrator privileges.
 2. Selected the active Wi-Fi network adapter.
-3. Started packet capture.
+3. Started network traffic monitoring.
 4. Opened a web browser.
-5. Visited a permitted website.
-6. Observed the source and destination IP addresses.
-7. Identified TCP, UDP, and other network traffic.
-8. Checked the destination ports and traffic statistics.
+5. Visited permitted websites to generate network traffic.
+6. Observed source and destination IP addresses.
+7. Identified TCP, UDP, IPv4, and IPv6 traffic.
+8. Examined destination ports and traffic statistics.
 
-**Observations:**
-- TCP traffic was observed on destination port 443 (HTTPS).
-- UDP traffic was observed on port 53 (DNS).
+**Observation:**
+
+- TCP traffic was observed on destination port 443 for HTTPS.
+- UDP traffic was observed on port 53 for DNS.
 - HTTP traffic was observed on port 80.
-- Both IPv4 and IPv6 traffic were visible.
+- Both IPv4 and IPv6 communication were visible.
 
-**Learning Outcome:** Understood how network packets travel between devices and external servers.
+**Result:**
+
+Successfully monitored network traffic and understood how data is exchanged between local devices and remote servers.
 
 ### Practical 4: DNSQuerySniffer
 
-**Aim:** To monitor DNS queries and responses.
+**Aim:** To capture and analyze DNS queries and responses.
 
-**Steps:**
+**Procedure:**
 1. Opened DNSQuerySniffer with Administrator privileges.
-2. Selected the active Wi-Fi adapter.
-3. Started DNS monitoring.
+2. Selected the active Wi-Fi network adapter.
+3. Started DNS query monitoring.
 4. Opened Windows Command Prompt.
 5. Executed the following command:
 
    `nslookup google.com`
 
-6. Observed the DNS queries in DNSQuerySniffer.
-7. Identified the queried domain names.
-8. Checked DNS record types such as A, AAAA, and HTTPS.
-9. Observed response codes and response times.
+6. Observed DNS queries in DNSQuerySniffer.
+7. Identified the requested domain names.
+8. Examined DNS record types such as A, AAAA, and HTTPS.
+9. Checked DNS response codes and response times.
 
-**Observations:**
-- DNS queries for Google-related services were captured.
-- A records were used for IPv4 addresses.
-- AAAA records were used for IPv6 addresses.
-- DNS responses showed successful results.
+**Observation:**
 
-**Learning Outcome:** Understood how DNS converts domain names into IP addresses and how DNS requests and responses can be monitored.
+- DNS queries related to Google services were captured.
+- A records provided IPv4 address information.
+- AAAA records provided IPv6 address information.
+- Successful DNS responses were observed.
+
+**Result:**
+
+Successfully monitored DNS queries and responses and understood how DNS helps translate domain names into IP addresses.
 
 ### Practical 5: AdapterWatch
 
-**Aim:** To examine network adapter information and statistics.
+**Aim:** To examine network adapter configurations, status, and data transfer statistics.
 
-**Steps:**
+**Procedure:**
 1. Opened AdapterWatch.
-2. Identified the available network adapters.
+2. Examined the available network adapters.
 3. Checked the status of each adapter.
 4. Identified the active Wi-Fi adapter.
 5. Observed IPv4 and MAC address information.
-6. Checked the DNS server and default gateway.
-7. Observed the amount of data sent and received.
-8. Compared the network information with the Windows `ipconfig /all` command.
+6. Examined DNS server and default gateway information.
+7. Checked data transmission and reception statistics.
+8. Compared the information with the Windows `ipconfig /all` command.
 
-**Observations:**
-- Seven network adapters were listed.
+**Observation:**
+
+- Seven network adapters were displayed.
 - The Realtek Wi-Fi adapter was operational.
-- VMware virtual adapters were also visible.
-- The Wi-Fi adapter showed approximately 144 Mbps interface speed.
-- Data sent and received could be monitored.
+- VMware virtual network adapters were also visible.
+- The Wi-Fi adapter displayed an interface speed of approximately 144 Mbps.
+- Data sent and received statistics were available.
 
-**Learning Outcome:** Understood network adapter configuration, interface status, and data transfer statistics.
+**Result:**
+
+Successfully examined network adapter configurations and understood how to monitor interface status and data transfer information.
 
 ### Practical 6: PingInfoView
 
-**Aim:** To test network connectivity and observe response times.
+**Aim:** To test network connectivity and analyze response times of different hosts.
 
-**Steps:**
+**Procedure:**
 1. Opened PingInfoView.
 2. Added the following hosts:
    - `8.8.8.8`
    - `1.1.1.1`
    - `google.com`
-3. Started the ping test.
-4. Observed the responses from each host.
-5. Checked the response time in milliseconds.
-6. Compared the connectivity results.
-7. Identified successful and failed ping requests.
+3. Started the ping monitoring process.
+4. Observed responses from each host.
+5. Examined response times in milliseconds.
+6. Compared connectivity results.
+7. Identified successful and unsuccessful ping requests.
 
-**Observations:**
-- Google DNS (8.8.8.8) responded successfully.
+**Observation:**
+
+- Google Public DNS (8.8.8.8) responded successfully.
 - Cloudflare DNS (1.1.1.1) responded successfully.
-- Google.com was also reachable.
-- Response times were approximately 6–28 ms.
-- An incorrectly entered hostname resulted in a Bad Host Name error.
+- Google.com was reachable.
+- Response times were approximately 6–28 milliseconds.
+- An incorrectly entered hostname generated a Bad Host Name error.
 
-**Learning Outcome:** Understood how ping testing helps identify network reachability and measure latency.
+**Result:**
 
-## 4. Key Learning Outcomes
+Successfully tested network connectivity and understood how response times and ping results help identify basic network connectivity issues.
 
-Through these practicals, I learned:
+## 4. Overall Practical Findings
 
-1. How to identify devices connected to a local network.
-2. How to monitor active TCP and UDP ports.
-3. How to capture and observe network traffic.
-4. How DNS queries and responses work.
-5. How to examine network adapter configurations.
-6. How to test connectivity using IP addresses and domain names.
-7. How network monitoring tools help with basic troubleshooting and security analysis.
+The six NirSoft tools provided different types of network information:
 
-## 5. Repository Contents
+| Tool | Main Function |
+|---|---|
+| Wireless Network Watcher | Device discovery |
+| CurrPorts | Port and connection monitoring |
+| NetworkTrafficView | Network traffic analysis |
+| DNSQuerySniffer | DNS monitoring |
+| AdapterWatch | Network adapter monitoring |
+| PingInfoView | Connectivity testing |
 
-- Practical report containing detailed procedures and observations.
-- Screenshots of all six NirSoft tools.
-- Network monitoring results and findings.
+## 5. Key Learning Outcomes
 
-**Note:** The practical report and screenshots are uploaded directly to this GitHub repository. Screenshots are included as repository files rather than external image links.
+After completing these practical experiments, I gained knowledge of:
 
-## 6. Privacy and Disclaimer
+1. Identifying devices connected to a local network.
+2. Understanding IP addresses and MAC addresses.
+3. Monitoring active TCP and UDP connections.
+4. Identifying open and listening network ports.
+5. Capturing and analyzing network traffic.
+6. Understanding DNS queries and responses.
+7. Examining network adapter configurations.
+8. Monitoring network data transmission and reception.
+9. Testing connectivity using IP addresses and domain names.
+10. Understanding basic network troubleshooting techniques.
 
-All practical activities were performed on my own Wi-Fi network for educational purposes.
+## 6. Conclusion
 
-Before uploading, sensitive information such as private IP addresses, MAC addresses, adapter GUIDs, and network details was blurred or hidden to protect privacy.
+This practical project helped me develop hands-on knowledge of network information gathering, monitoring, and troubleshooting using NirSoft tools.
 
-The tools used in this practical were downloaded from the official NirSoft website.
+By performing these six practical experiments, I learned how to identify connected devices, monitor active network connections, analyze network traffic, inspect DNS requests, examine network adapters, and test connectivity.
 
-Official Website: https://www.nirsoft.net/
+These tools provided a better understanding of how network devices communicate and how network administrators and cybersecurity professionals monitor network activities.
 
----
+Overall, this project improved my practical networking skills and strengthened my foundation in cybersecurity, network analysis, and troubleshooting.
 
-**Project Purpose:** This practical helped me gain hands-on experience with Windows network monitoring, information gathering, connectivity testing, and basic network troubleshooting as part of my cybersecurity learning.
+## 7. Repository Contents
+
+The GitHub repository contains:
+
+- Complete practical report.
+- Step-by-step procedures for all six NirSoft tools.
+- Screenshots showing practical implementation.
+- Network monitoring observations and findings.
+- Relevant practical results.
+
+All screenshots and supporting files are maintained directly in the repository.
+
+## 8. Privacy and Disclaimer
+
+This project was created strictly for educational purposes and cybersecurity learning.
+
+All practical activities were performed on my own Wi-Fi network and authorized lab environment.
+
+Sensitive information, including private IP addresses, MAC addresses, adapter GUIDs, and other personal network details, was hidden or redacted before uploading the screenshots and reports.
+
+The NirSoft utilities used in this project were obtained from the official website:
+
+https://www.nirsoft.net/
+
+**Project Purpose:** To gain practical experience in Windows-based network monitoring, information gathering, device discovery, traffic analysis, and basic network troubleshooting.
